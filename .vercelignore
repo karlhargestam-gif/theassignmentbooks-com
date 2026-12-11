@@ -1,0 +1,4 @@
+# Not part of the public site. The contributor note and the content check
+# live in the repository; publishing them would put those files on the site.
+.github
+README.md

@@ -1,0 +1,9 @@
+# False-positive allowlist for the published-content AI check.
+# One case-insensitive phrase per line. A hit is ignored only when the
+# matched term sits inside that phrase on the same source line.
+# Do not add a phrase to hide a real visitor-facing AI reference.
+#
+# The contributor note below is the one allowed mention. It is not linked
+# from the site, and README.md is excluded from the Vercel deployment.
+
+No references to AI on this site (owner's rule).

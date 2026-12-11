@@ -17,3 +17,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check page size, canonical URLs, structured data, links, robots and sitemap
         run: python3 .github/scripts/site_check.py --host www.theassignmentbooks.com --max-page-kb 1024
+      - name: Reject AI references in published content
+        run: python3 .github/scripts/no_ai_check.py --self-test && python3 .github/scripts/no_ai_check.py
