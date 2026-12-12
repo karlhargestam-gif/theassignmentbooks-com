@@ -1,0 +1,54 @@
+{
+  "redirects": [
+    {
+      "source": "/one-chance",
+      "destination": "/one-chance/",
+      "permanent": true
+    },
+    {
+      "source": "/one-chance/index.html",
+      "destination": "/one-chance/",
+      "permanent": true
+    },
+    {
+      "source": "/mission-one-eleven",
+      "destination": "/mission-one-eleven/",
+      "permanent": true
+    },
+    {
+      "source": "/mission-one-eleven/index.html",
+      "destination": "/mission-one-eleven/",
+      "permanent": true
+    },
+    {
+      "source": "/the-assignment",
+      "destination": "/the-assignment/",
+      "permanent": true
+    },
+    {
+      "source": "/the-assignment/index.html",
+      "destination": "/the-assignment/",
+      "permanent": true
+    },
+    {
+      "source": "/path-unveiled",
+      "destination": "/path-unveiled/",
+      "permanent": true
+    },
+    {
+      "source": "/path-unveiled/index.html",
+      "destination": "/path-unveiled/",
+      "permanent": true
+    },
+    {
+      "source": "/the-assignment-workbook",
+      "destination": "/the-assignment-workbook/",
+      "permanent": true
+    },
+    {
+      "source": "/the-assignment-workbook/index.html",
+      "destination": "/the-assignment-workbook/",
+      "permanent": true
+    }
+  ]
+}
