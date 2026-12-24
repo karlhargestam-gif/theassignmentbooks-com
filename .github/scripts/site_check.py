@@ -180,7 +180,20 @@ def check(root, host, max_page_kb):
     else:
         try:
             tree = ET.parse(sitemap)
-            locs = [el.text.strip() for el in tree.iter() if el.tag.endswith("}loc") and el.text]
+            sitemap_ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+            image_ns = "http://www.google.com/schemas/sitemap-image/1.1"
+            locs = []
+            image_locs = []
+            for url_el in tree.getroot():
+                if not url_el.tag.endswith("}url") and url_el.tag != "url":
+                    continue
+                for child in url_el:
+                    if child.tag in (f"{{{sitemap_ns}}}loc", "loc") and child.text:
+                        locs.append(child.text.strip())
+                    if child.tag in (f"{{{image_ns}}}image", "image"):
+                        for image_child in child:
+                            if image_child.tag in (f"{{{image_ns}}}loc", "loc") and image_child.text:
+                                image_locs.append(image_child.text.strip())
             if not locs:
                 errors.append("sitemap.xml lists no URLs")
             for loc in locs:
@@ -190,6 +203,13 @@ def check(root, host, max_page_kb):
                 target = resolve(root, os.path.join(root, "index.html"), loc, host)
                 if target and not exists_as_page(target):
                     errors.append(f"sitemap.xml URL {loc!r} has no matching page")
+            for loc in image_locs:
+                if urlsplit(loc).hostname != host:
+                    errors.append(f"sitemap.xml image URL {loc!r} is not on {host}")
+                    continue
+                target = resolve(root, os.path.join(root, "index.html"), loc, host)
+                if target and not os.path.isfile(target):
+                    errors.append(f"sitemap.xml image URL {loc!r} has no matching file")
         except ET.ParseError as exc:
             errors.append(f"sitemap.xml is not valid XML ({exc})")
 
